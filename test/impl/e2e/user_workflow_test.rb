@@ -14,13 +14,17 @@ class UserWorkflowTest < Minitest::Test
     # Skip all E2E tests if no talks exist (template state)
     skip_if_no_talks
     
+    @previous_app_host = Capybara.app_host
     setup_capybara
     start_test_server
   end
 
   def teardown
-    Capybara.reset_sessions!
+    # Quit the browser so each workflow gets a fresh profile, including cookies and storage.
+    Capybara.current_session.quit
+  ensure
     stop_test_server
+    Capybara.app_host = @previous_app_host
   end
 
   # Maps to Gherkin: QR code verification workflow during presentation
@@ -196,7 +200,6 @@ class UserWorkflowTest < Minitest::Test
 
   def setup_capybara
     # Configure Capybara for browser automation with fallback
-    Capybara.app_host = 'http://localhost:4000'
     Capybara.default_max_wait_time = 10
     
     # Check if ChromeDriver is available
@@ -217,52 +220,33 @@ class UserWorkflowTest < Minitest::Test
   end
 
   def start_test_server
-    # Only start server for Selenium driver
-    if Capybara.current_driver == :selenium_chrome_headless
-      # Start Jekyll server for E2E testing
-      require 'webrick'
-      require 'thread'
-      
-      # Use a simple HTTP server instead of full Jekyll for testing
-      @server_thread = Thread.new do
-        server = WEBrick::HTTPServer.new(
-          Port: 4000,
-          DocumentRoot: generate_test_site,
-          AccessLog: [],
-          Logger: WEBrick::Log.new('/dev/null')
-        )
-        
-        server.mount_proc '/' do |req, res|
-          res.content_type = 'text/html'
-          res.body = generate_test_page_for_path(req.path)
-        end
-        
-        # Serve CSS file
-        server.mount_proc '/assets/css/main.css' do |req, res|
-          res.content_type = 'text/css'
-          res.body = generate_mobile_css
-        end
-        
-        @server = server
-        server.start
-      end
-      
-      # Wait for server to start
-      sleep 0.5
-      @server_running = true
-    else
-      # For rack_test, the app is already configured in setup_capybara
-      @server_running = true
+    return unless Capybara.current_driver == :selenium_chrome_headless
+
+    require 'webrick'
+    ready = Queue.new
+    @server = WEBrick::HTTPServer.new(
+      BindAddress: '127.0.0.1',
+      Port: 0,
+      AccessLog: [],
+      Logger: WEBrick::Log.new(File::NULL),
+      StartCallback: -> { ready << true }
+    )
+    @server.mount_proc '/' do |req, res|
+      res.content_type = 'text/html'
+      res.body = generate_test_page_for_path(req.path)
     end
+    @server.mount_proc '/assets/css/main.css' do |_req, res|
+      res.content_type = 'text/css'
+      res.body = generate_mobile_css
+    end
+    Capybara.app_host = "http://127.0.0.1:#{@server.config[:Port]}"
+    @server_thread = Thread.new { @server.start }
+    ready.pop
   end
 
   def stop_test_server
-    # Stop the test server
-    if @server && @server_running && Capybara.current_driver == :selenium_chrome_headless
-      @server.shutdown
-      @server_thread.join if @server_thread.alive?
-    end
-    @server_running = false
+    @server&.shutdown
+    @server_thread&.join
   end
 
   def measure_page_load_time
@@ -277,11 +261,6 @@ class UserWorkflowTest < Minitest::Test
     load_time.round(2)
   end
 
-  def generate_test_site
-    # Generate a temporary directory with test site content
-    '/tmp'  # Simple fallback for WEBrick DocumentRoot
-  end
-  
   def generate_test_page_for_path(path)
     # Generate test page content based on the path
     case path

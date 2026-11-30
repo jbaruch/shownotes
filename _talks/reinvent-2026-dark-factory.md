@@ -6,6 +6,7 @@ layout: talk
 
 **Conference:** AWS re:Invent 2026
 **Date:** 2026-11-30
+**Slides:** [View slides (37-page PDF)](https://drive.google.com/file/d/12WPvnlaJTI0c7Xk7ey6oMMMkCDZCKahb/preview)
 
 A presentation at AWS re:Invent 2026 (IND103-S, MGM Grand, Grand 117) in November 2026 in Las Vegas, USA by {{ site.speaker.display_name | default: site.speaker.name }}
 
