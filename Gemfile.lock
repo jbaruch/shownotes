@@ -1,7 +1,7 @@
 GEM
   remote: https://rubygems.org/
   specs:
-    addressable (2.9.2)
+    addressable (2.10.0)
       public_suffix (>= 2.0.2, < 8.0)
     ansi (1.6.0)
     base64 (0.3.0)
@@ -52,9 +52,9 @@ GEM
       retriable (>= 3.1, < 5.0)
     google-apis-drive_v3 (0.89.0)
       google-apis-core (>= 0.15.0, < 2.a)
-    google-apis-slides_v1 (0.34.0)
+    google-apis-slides_v1 (0.36.0)
       google-apis-core (>= 0.15.0, < 2.a)
-    google-cloud-env (2.4.1)
+    google-cloud-env (2.4.3)
       base64 (~> 0.2)
       faraday (>= 1.0, < 3.a)
     google-logging-utils (0.2.2)
@@ -64,7 +64,7 @@ GEM
     google-protobuf (4.36.2-x86_64-linux-gnu)
       bigdecimal
       rake (~> 13.3)
-    googleauth (1.17.7)
+    googleauth (1.17.10)
       faraday (>= 1.0, < 3.a)
       google-cloud-env (~> 2.2)
       google-logging-utils (~> 0.1)
@@ -105,7 +105,7 @@ GEM
     jekyll-watch (2.2.1)
       listen (~> 3.0)
     json (2.21.2)
-    jwt (3.3.0)
+    jwt (3.4.0)
       base64
     kramdown (2.5.1)
       rexml (>= 3.3.9)
@@ -146,7 +146,7 @@ GEM
     prism (2.1.0)
     prism (2.1.0-x86_64-linux-gnu)
     pstore (0.3.0)
-    public_suffix (7.0.5)
+    public_suffix (7.1.0)
     racc (1.8.1)
     rack (3.2.8)
     rack-test (2.2.0)
@@ -156,7 +156,7 @@ GEM
     rb-inotify (0.11.1)
       ffi (~> 1.0)
     regexp_parser (2.11.2)
-    representable (3.3.1)
+    representable (3.4.0)
       declarative (< 0.1.0)
       trailblazer-option (>= 0.1.1, < 0.2.0)
       uber (< 0.2.0)
