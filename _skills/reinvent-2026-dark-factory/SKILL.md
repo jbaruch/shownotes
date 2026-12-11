@@ -134,7 +134,7 @@ Dating note: on stage he placed the flowchart in the book’s era (“in the boo
 
 “The 240 customers are part of ‘we’.” Through the talk, “we” meant the company: Maya, Sam, the agents, even the auditors. Customers were “they.” Now customers join the “Do we want it?” question, which splits into “Can we ship it?” (a resounding yes, after everything above) and “Will they use it?” Two releases show the difference: rewritten Billing, which customers shouldn’t notice, and a redesigned Manage Billing screen, which asks them to work differently.
 
-Whether customers want the new screen is a product call, often made on intuition. On stage he estimated that around half (“55 to 50%”) of product managers base decisions on data and wondered whether the rest are guessing or have real taste. That figure was unsourced on stage. It traces to BI Survey research quoted by CADS: 58% of companies base half or more of their decisions on gut feel or experience rather than data. The finding is about companies, not product managers.
+Whether customers want the new screen is a product call, often made on intuition. On stage he estimated that around half (“55 to 50%”) of product managers base decisions on data and wondered whether the rest are guessing or have real taste. The figure comes from Deloitte’s 2019 research on insight-driven organizations, which he also cites in Technical Enshittification: only 45% of organizations use analytics when creating or modifying products and services, so on stage the split came out inverted. The source measures organizations’ product decisions, not product managers individually.
 
 Liquid software removes the need to guess: ship many variants and let customers show which one works. A canary watches errors and latency; the new screen also needs a behavior measure. The slide “Is a canary just an A/B test?” has rewritten Billing passing errors and latency, and the Manage Billing variants (up to 1,000) needing one more check: did the customer finish changing the date? An illustrative chart shows all four versions passing the canary while completion differs (old screen 40%, variants 30%, 37% and 46%, 2,000 people each).
 
@@ -171,7 +171,7 @@ From rhetoric analysis of this delivery:
 
 - The billing scenario, including the reviewer outputs, is invented to make the argument concrete (see Step 2).
 - The claims that models review at least as well as humans and explain themselves better are the speaker’s argument, not a measured result. “10,000 experiments a day” is a hypothetical; the sourced figure is more than 10,000 a year.
-- The product-manager figure was unsourced on stage; its source measures companies, not product managers.
+- The product-manager figure came out inverted on stage: the Deloitte source says 45% of organizations use analytics for product decisions and 55% don’t.
 - The compliance readings are the speaker’s. Check the standards and your own commitments before relying on them.
 - The recording ends at the offer of questions; the Q&A is not recorded. Port features appear as the sponsor’s pitch; check Port’s documentation for current behavior.
 
@@ -194,5 +194,5 @@ This brief draws on a delivery-specific rhetoric analysis of the recording, reco
 - [*Liquid Software*, chapter 1](https://media.jfrog.com/wp-content/uploads/sites/7/2018/04/20120101/LSBookCh1.pdf#page=12)
 - [*The Goal*, 30th anniversary edition](https://northriverpress.com/the-goal-30th-anniversary-edition/)
 - [The Anatomy of a Large-Scale Experimentation Platform (Microsoft ExP, 2018)](https://www.microsoft.com/en-us/research/publication/the-anatomy-of-a-large-scale-experimentation-platform/)
-- [CADS: Intuition and experience vs. data-driven decision making](https://blog.cads.ai/intuition-vs-data-driven-decision-making/)
+- [Deloitte: Becoming an insight-driven organization (2019)](https://www.deloitte.com/us/en/insights/topics/analytics/insight-driven-organization.html)
 - [Port’s software factory map](https://info.getport.io/hubfs/Software-factory-map.pdf)
