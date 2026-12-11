@@ -7,6 +7,7 @@ layout: talk
 **Conference:** AWS re:Invent 2026
 **Date:** 2026-11-30
 **Slides:** [View slides (37-page PDF)](https://drive.google.com/file/d/12WPvnlaJTI0c7Xk7ey6oMMMkCDZCKahb/preview)
+**Video:** [View Video](https://www.youtube.com/watch?v=3Ff3XxV4KSE)
 
 A presentation at AWS re:Invent 2026 (IND103-S, MGM Grand, Grand 117) in November 2026 in Las Vegas, USA by {{ site.speaker.display_name | default: site.speaker.name }}
 
@@ -47,6 +48,8 @@ Parnas gives a practical way to find a service boundary. Pick a design decision 
 In 2018, Fred Simon, Yoav Landman and I wrote, “We can’t ignore the way we humans absorb changes.” The next paragraph asks whether an improvement is worth what it costs users to adopt it. That’s the passage I’d read alongside the Toronto decision tree. Look for the diamond that asks “Do we want it?” [Read chapter 1, p. 10 (PDF)](https://media.jfrog.com/wp-content/uploads/sites/7/2018/04/20120101/LSBookCh1.pdf#page=12) · [Liquid Software](https://liquidsoftware.com/) · [Watch the DevOps Toronto talk (July 2020)](https://www.youtube.com/watch?v=ZH9A2XL7CRA)
 
 For a Billing rewrite, watch errors and latency while a small cohort gets the new version. For a redesigned billing screen, assign people as they enter Manage Billing and count how many finish changing the date, including everyone who gives up in the denominator. The four percentages on slide 30 are illustrative. The ECS guide covers the rollout. Microsoft’s guide covers how to design the experiment. [Amazon ECS canary deployments](https://docs.aws.amazon.com/AmazonECS/latest/developerguide/canary-deployment.html) · [Microsoft’s guide to designing a trustworthy experiment](https://www.microsoft.com/en-us/research/articles/patterns-of-trustworthy-experimentation-pre-experiment-stage/)
+
+On stage I said roughly half of product managers base their decisions on data. The number comes from BI Survey research, quoted in CADS’s piece on intuition versus data: 58% of the companies surveyed based half or more of their decisions on gut feeling or experience rather than data. It’s a figure about companies, not product managers specifically, and it’s why I’d rather let the experiment decide. [Intuition and experience vs. data-driven decision making](https://blog.cads.ai/intuition-vs-data-driven-decision-making/)
 
 The scale figure on slide 31 is real. In their April 2018 paper, Microsoft’s ExP team reported running more than 10,000 experiments a year. “A day” is the talk’s hypothetical. Even if we could build that many variants, which question is worth using the next group of customers to answer? [The Anatomy of a Large-Scale Experimentation Platform](https://www.microsoft.com/en-us/research/publication/the-anatomy-of-a-large-scale-experimentation-platform/)
 
