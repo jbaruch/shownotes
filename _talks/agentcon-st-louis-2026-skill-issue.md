@@ -7,6 +7,7 @@ layout: talk
 **Conference:** AgentCon 2026, St. Louis
 **Date:** 2026-06-25
 **Slides:** [View Slides](https://drive.google.com/file/d/1YTRSxWWEh1ukHRccs7b_eVJ8jiBq3AN5/preview)
+**Video:** [View Video](https://youtu.be/sd-bQWU7ga4)
 
 A presentation at AgentCon in
                     June 2026 in
