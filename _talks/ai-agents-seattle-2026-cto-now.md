@@ -7,6 +7,7 @@ layout: talk
 **Conference:** AI Agents Seattle, December 2026
 **Date:** 2026-12-15
 **Slides:** [View slides (59-page PDF)](https://drive.google.com/file/d/10LUtEo468YfDs_XIQ0M-GVTxo9Nkgt7G/preview)
+**Video:** [View Video](https://youtu.be/TaKnzmhtHgs)
 
 A presentation at AI Agents Seattle (Foundations) in
                     December 2026 in
